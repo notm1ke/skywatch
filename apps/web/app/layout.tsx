@@ -2,6 +2,7 @@ import { cn } from "cnfast";
 import type { Metadata } from "next";
 import { Toaster } from "~/components/ui/sonner";
 import { Geist, Geist_Mono } from "next/font/google";
+import { GeistPixelSquare } from "geist/font/pixel";
 import { OpenPanelComponent } from "@openpanel/nextjs";
 import { TooltipProvider } from "~/components/ui/tooltip";
 import { QueryProvider } from "~/components/query-provider";
@@ -38,7 +39,8 @@ export default function RootLayout({
 				className={cn(
 					"antialiased overscroll-none",
 					geistSans.variable,
-					geistMono.variable
+					geistMono.variable,
+					GeistPixelSquare.variable
 				)}
 			>
 				<ThemeProvider

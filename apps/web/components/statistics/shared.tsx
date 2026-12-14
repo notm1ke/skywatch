@@ -87,7 +87,7 @@ export const heat = (strength: number) =>
 export const GUTTER = "px-4 sm:px-[35px]";
 
 /**
- * A topic: a serif heading like the page's own, then figures drawn straight on the page, separated by hairlines.
+ * A topic: a Geist Pixel heading like the page's own, then figures drawn straight on the page, separated by hairlines.
  * `id` is what the jump bar links to; `updated` is when the numbers in it were worked out.
  */
 export const StatSection: React.FC<{ id: string; title: string; description?: ReactNode; updated?: string; children: ReactNode }> = ({
@@ -96,7 +96,8 @@ export const StatSection: React.FC<{ id: string; title: string; description?: Re
 	<section id={id} className="scroll-mt-12 border-t">
 		<div className={cn(GUTTER, "flex flex-wrap items-end justify-between gap-x-6 gap-y-1 pt-10 pb-2")}>
 			<div>
-				<h2 className="my-0 font-serif text-3xl font-normal tracking-tight">{title}</h2>
+				{/* Geist Pixel like the wordmark: 29.61px is a 2.25px font pixel, the closest to the old text-3xl */}
+				<h2 className="my-0 font-pixel text-[29.61px] leading-9 font-normal [text-shadow:0.5px_0_0_currentColor]">{title}</h2>
 				{description && <p className="mt-1.5 mb-0 max-w-2xl text-sm text-muted-foreground">{description}</p>}
 			</div>
 			{updated && <Updated at={updated} />}

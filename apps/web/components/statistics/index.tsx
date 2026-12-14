@@ -25,7 +25,9 @@ export const StatisticsTab = () => {
 				{/* the same side padding the page always had: 16px on a phone, 35px from `sm` */}
 				<div className="relative flex flex-col justify-between gap-8 px-4 pb-8 max-lg:-mt-14 max-lg:border-b sm:pr-4 sm:pl-[35px] lg:order-1 lg:pt-8">
 					<header className="flex flex-col items-start gap-2 font-mono text-sm xl:text-base">
-						<p className="my-0 font-serif text-2xl font-normal tracking-tight whitespace-nowrap lg:text-[28px]">
+						{/* the header's wordmark style, a step bigger: Geist Pixel (font pixel 2px, 2.25px from lg) thickened by a
+						    half-pixel shadow. Its own leading: otherwise it inherits text-sm's 1.43 ratio, ~38px of line box. */}
+						<p className="my-0 font-pixel text-[26.32px] leading-[28px] font-normal whitespace-nowrap [text-shadow:0.5px_0_0_currentColor] lg:text-[29.61px] lg:leading-[30px]">
 							Skywatch
 						</p>
 						<div className="flex w-[13ch] flex-row items-center space-x-2 text-sm whitespace-nowrap text-zinc-800 uppercase dark:text-zinc-400">

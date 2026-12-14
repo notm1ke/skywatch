@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 import { Searchbar } from "./search";
-import { TowerControl } from "lucide-react";
+import { PixelTower } from "./ui/icons/pixel-tower";
 import { usePageControls } from "~/lib/page";
 import { ThemeToggle } from "./theme-toggle";
 import { GitHubButton } from "./github-button";
@@ -83,8 +83,13 @@ export const Header = () => {
 			<div className="flex h-(--header-height) items-center px-5 justify-between">
 				<Link prefetch href="/" onClick={() => setActiveTab("airspaces")}>
 					<div className="flex items-center gap-2 cursor-pointer">
-						<TowerControl className="size-7" />
-						<span className="text-2xl font-serif font-normal tracking-tight">Skywatch</span>
+						{/* up 1 icon pixel: the box is centred, but the tower's body sits low in it (the plane fills the top) */}
+						<PixelTower className="-translate-y-[1.5px]" />
+						{/* Geist Pixel at 23.03px: one font pixel is 76/1000 em = 1.75px, between the crisp 1.5px (19.74px) and 2px
+						    (26.32px) sizes, so edges can soften a little. Geist Pixel has no weight axis: the text-shadow, half a CSS px
+						    (one device pixel at 2x) in the text color, thickens every stroke. The cap-height centre sits within ~0.2px
+						    of the line box's centre at any leading, so it lines up with the flex-centred icon. */}
+						<span className="font-pixel text-[23.03px] leading-[24px] font-normal [text-shadow:0.5px_0_0_currentColor]">Skywatch</span>
 						<HeaderEnvBadge />
 					</div>
 				</Link>
